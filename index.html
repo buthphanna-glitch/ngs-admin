@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NGS Admin</title>
-<meta name="description" content="ប្រព័ន្ធរដ្ឋបាល ឯកសារចូល-ចេញ និងលិខិតបញ្ជាក់ការសិក្សា · វិទ្យាល័យព្រះស៊ីសុវត្ថិ">
+<meta name="description" content="ប្រព័ន្ធរដ្ឋបាល ឯកសារចូល-ចេញ និងលិខិតបញ្ជាក់ការសិក្សា · New Generation School">
 <meta name="theme-color" content="#eef0fb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -55,9 +55,9 @@
 </head>
 <body>
   <main class="card">
-    <div class="logo"><img src="logo.png" alt="Preah Sisowath High School"></div>
+    <div class="logo"><img src="logo.png" alt="New Generation School"></div>
     <h1>NGS Admin</h1>
-    <p class="sub">ប្រព័ន្ធរដ្ឋបាល · វិទ្យាល័យព្រះស៊ីសុវត្ថិ</p>
+    <p class="sub" id="sub">ប្រព័ន្ធរដ្ឋបាល · New Generation School</p>
 
     <div id="launching" class="hide">
       <div class="spin"></div>
@@ -83,7 +83,7 @@
     <div id="offline" class="box hide">គ្មានអ៊ីនធឺណិត — សូមភ្ជាប់អ៊ីនធឺណិត ហើយបើកម្ដងទៀត។
       <button class="btn primary" onclick="location.reload()">ព្យាយាមម្ដងទៀត</button></div>
 
-    <p class="foot">© Preah Sisowath High School · NGS Admin</p>
+    <p class="foot">© New Generation School · NGS Admin</p>
   </main>
 
 <script>
@@ -104,6 +104,11 @@
   var wantOpen = /[?&]open=1\b/.test(location.search);
   $('openBtn').href = target;
   if (page === 'request') { document.title = 'ស្នើសុំលិខិតបញ្ជាក់ការសិក្សា'; }
+  // ឈ្មោះសាលាតាមតំណ (?site=PYK / BTB) · គ្មាន = ព្រះស៊ីសុវត្ថិ (ទំព័រស្នើសុំ) ឬ NGS រួម
+  var SITES = { PSW: 'វិទ្យាល័យព្រះស៊ីសុវត្ថិ', PYK: 'វិទ្យាល័យព្រះយុគន្ធរ', BTB: 'វិទ្យាល័យបឹងត្របែក' };
+  var site = String(qs.get('site') || '').toUpperCase();
+  if (page === 'request') $('sub').textContent = 'ស្នើសុំលិខិតបញ្ជាក់ការសិក្សា · ' + (SITES[site] || SITES.PSW);
+  else if (SITES[site]) $('sub').textContent = 'ប្រព័ន្ធរដ្ឋបាល · ' + SITES[site];
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
 
