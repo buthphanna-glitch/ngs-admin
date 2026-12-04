@@ -109,6 +109,7 @@
   var site = String(qs.get('site') || '').toUpperCase();
   if (page === 'request') $('sub').textContent = 'ស្នើសុំលិខិតបញ្ជាក់ការសិក្សា · ' + (SITES[site] || SITES.PSW);
   else if (page === 'transcript') { document.title = 'ស្នើសុំព្រឹត្តិបត្រពិន្ទុ'; $('sub').textContent = 'ស្នើសុំព្រឹត្តិបត្រពិន្ទុ · ' + (SITES[site] || SITES.PSW); }
+  else if (page === 'card') { document.title = 'ស្នើសុំធ្វើកាតសិស្ស'; $('sub').textContent = 'ស្នើសុំធ្វើកាតសិស្ស · ' + (SITES[site] || SITES.PSW); }
   else if (SITES[site]) $('sub').textContent = 'ប្រព័ន្ធរដ្ឋបាល · ' + SITES[site];
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
